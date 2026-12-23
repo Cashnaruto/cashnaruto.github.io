@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jay SYNC Lab</title>
+<meta name="claude:search" content="Homepage of Jay SYNC Lab, the Laboratory of Synthetic Neurochemistry. A black first screen with a 3D benzene ring that turns as you scroll, then links to research, profile, publications, record and contact pages in English and Korean.">
+<meta name="description" content="Homepage of Jay SYNC Lab, the Laboratory of Synthetic Neurochemistry. A black first screen with a 3D benzene ring that turns as you scroll, then links to research, profile, publications, record and contact pages in English and Korean.">
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div>
+  <a class="brand" href="index.html"><img src="logo/sync-white.svg" alt="Jay SYNC Lab"><span><b>SY</b>nthetic<br><b>N</b>euro<b>C</b>hemistry</span></a>
+  <nav aria-label="Main">
+    <a href="research.html"><span lang="en">Research</span><span lang="ko">연구</span></a>
+    <a href="jaehoon-kim.html"><span lang="en">Jaehoon Kim</span><span lang="ko">김재훈</span></a>
+    <a href="publications.html"><span lang="en">Publications</span><span lang="ko">논문</span></a>
+    <a href="record.html"><span lang="en">Record</span><span lang="ko">실적</span></a>
+    <a href="contact.html"><span lang="en">Contact</span><span lang="ko">연락처</span></a>
+  </nav>
+  <button id="lang" type="button"><span lang="en">한국어</span><span lang="ko">English</span></button>
+</div><i id="bar"></i></header>
+
+<main class="" data-page="index">
+<section class="hero" id="hero"><div class="pin">
+  <div id="title"><h1><span lang="en">We make molecules<br class="d"> for the brain.</span><span lang="ko">뇌를 위한 분자를 만듭니다.</span></h1>
+  <p><span lang="en">Laboratory of <b>SY</b>nthetic <b>N</b>euro<b>C</b>hemistry</span><span lang="ko"><b>SY</b>nthetic <b>N</b>euro<b>C</b>hemistry<br>합성신경화학 연구실</span></p></div>
+  <canvas id="ring" width="855" height="817" role="img" aria-label="Benzene ring"></canvas>
+</div></section>
+
+<section class="say"><p id="say"><span lang="en">We design a molecule,<br>make it ourselves,<br>and follow it all the way<br>from the flask to the brain.</span><span lang="ko">분자를 설계하고,<br>직접 만들고,<br>플라스크에서 뇌까지<br>끝까지 따라갑니다.</span></p></section>
+
+<section class="home">
+  <h2 class="r"><span lang="en">What we work on</span><span lang="ko">우리가 하는 연구</span></h2>
+  <div class="tiles">
+    <a class="tile fluor" href="research.html#fluor"><h3><span lang="en">Single-benzene fluorophores</span><span lang="ko">단일 벤젠 기반 형광체</span></h3><img src="images/fluor.webp" width="2000" height="900" style="view-transition-name:fluor" alt="" loading="lazy"></a>
+    <a class="tile particle" href="research.html#particle"><h3><span lang="en">Delivery to the brain</span><span lang="ko">뇌 표적 약물전달</span></h3><img src="images/particle.webp" width="1320" height="1100" style="view-transition-name:particle" alt="" loading="lazy"></a>
+    <a class="tile fibril" href="research.html#fibril"><h3><span lang="en">Alzheimer’s therapeutics</span><span lang="ko">알츠하이머병 치료제</span></h3><img src="images/fibril.webp" width="1500" height="950" style="view-transition-name:fibril" alt="" loading="lazy"></a>
+    <a class="tile maze" href="research.html#maze"><h3><span lang="en">Behavioral neuropharmacology</span><span lang="ko">행동 신경약리학</span></h3><img src="images/maze.webp" width="1500" height="950" style="view-transition-name:maze" alt="" loading="lazy"></a>
+  </div>
+</section>
+
+<section class="intro"><a href="jaehoon-kim.html">
+  <img src="images/jaehoon-kim.webp" width="900" height="900" loading="lazy" style="view-transition-name:portrait" alt="Jaehoon Kim">
+  <div><h2><span lang="en">Jaehoon Kim</span><span lang="ko">김재훈</span></h2><p><span lang="en">A chemical biologist<br class="d"> who makes his own molecules.</span><span lang="ko">분자를 직접 만드는<br class="d"> 화학생물학자입니다.</span></p><u><span lang="en">Read his profile</span><span lang="ko">프로필 보기</span></u></div>
+</a></section>
+</main>
+
+<footer><img src="logo/logo-white.svg" alt="Jay SYNC Lab, Laboratory of Synthetic Neurochemistry"></footer>
+
+<!-- 논문, 이력, 실적, 연락처는 data 폴더의 파일만 고치면 됩니다 -->
+<script src="data/lab.js"></script>
+<script src="data/people.js"></script>
+<script src="data/publications.js"></script>
+<script src="data/record.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
