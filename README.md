@@ -16,6 +16,7 @@
 | `contact.html` | 연락처 |
 | `style.css` | 색과 글꼴 |
 | `images/` | 3D 이미지 (개념도) |
+| `images/covers/` | 저널 표지. 파일을 넣으면 논문 페이지 맨 위에 나옵니다. 파일 이름은 `data/publications.js`의 `cover` 값과 같아야 합니다. |
 | `logo/` | 로고: color(밝은 배경), white(어두운 배경), mono(흑백), sync(글자 로고만). 인쇄물에는 SVG를 쓰세요. |
 
 ## GitHub Pages에 올리기

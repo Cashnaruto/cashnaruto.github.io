@@ -54,9 +54,19 @@ const count = el => {
 let filter = "all";
 const pubs = () => {
   const list = PUBLICATIONS.filter(p => filter === "all" || p.role === filter), years = [...new Set(list.map(p => p.year))];
-  $("pubList").innerHTML = years.map(y => `<div class="year"><h2>${esc(y)}</h2><ol>${list.filter(p => p.year === y).map(p => `<li>${p.doi ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : `<b>${esc(p.title)}</b>`}${p.authors ? `<p>${esc(p.authors).replace(/(Jaehoon Kim|Jae Hoon Kim)[*†]?/, "<strong>$&</strong>")}</p>` : ""}<p>${p.role === "submitted" ? `<em>${both("Submitted", "투고")}</em>` : `${esc(p.journal)}, ${esc(p.ref)}`}${p.cover ? `. <em>${both("Front cover", "표지 논문")}</em>` : ""}</p></li>`).join("")}</ol></div>`).join("");
+  $("pubList").innerHTML = years.map(y => `<div class="year"><h2>${esc(y)}</h2><ol>${list.filter(p => p.year === y).map(p => `<li>${p.doi ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : `<b>${esc(p.title)}</b>`}${p.authors ? `<p>${esc(p.authors).replace(/(Jaehoon Kim|Jae Hoon Kim)[*†]?/, "<strong>$&</strong>")}</p>` : ""}<p>${p.role === "submitted" ? `<em>${both("Submitted", "투고")}</em>` : `${esc(p.journal)}, ${esc(p.ref)}`}${p.cover ? `. <em>${both("Cover article", "표지 논문")}</em>` : ""}</p></li>`).join("")}</ol></div>`).join("");
   document.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filter));
 };
+
+// 표지: images/covers/ 에 있는 그림만 보임 (파일이 없으면 자리도 생기지 않음)
+const covers = () => PUBLICATIONS.filter(p => p.cover).forEach(p => {
+  const a = document.createElement("a"), m = new Image();
+  a.href = `https://doi.org/${p.doi}`; a.target = "_blank"; a.rel = "noopener"; a.title = p.title; a.hidden = true;
+  m.alt = `${p.journal} ${p.year} cover: ${p.title}`;
+  m.onload = () => { a.hidden = false; if ($("covers")) $("covers").hidden = false; };
+  a.append(m); a.insertAdjacentHTML("beforeend", `<b>${esc(p.journal)}</b><span>${esc(p.year)}</span>`);
+  $("covers").append(a); m.src = `images/covers/${p.cover}`;
+});
 
 /* ---- 페이지를 열 때마다 실행 ---- */
 const start = () => {
@@ -69,6 +79,7 @@ const start = () => {
   if ($("career")) { $("career").innerHTML = CAREER.map(row).join(""); $("education").innerHTML = EDUCATION.map(row).join(""); }
   if ($("recordList")) $("recordList").innerHTML = RECORD.map(g => `<div><h3>${both(esc(g.en), esc(g.ko))}</h3><ol>${g.items.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ol></div>`).join("");
   if ($("mail")) $("mail").innerHTML = `<a href="mailto:${esc(LAB.email)}">${esc(LAB.email)}</a>` + (LAB.affiliation.en ? `<br>${both(esc(LAB.affiliation.en), esc(LAB.affiliation.ko))}` : "");
+  if ($("covers")) covers();
   if ($("pubList")) { filter = "all"; pubs(); document.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => { filter = b.dataset.f; morph(pubs); })); }
   hero(); move();
 };
