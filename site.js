@@ -54,7 +54,7 @@ const count = el => {
 let filter = "all";
 const pubs = () => {
   const list = PUBLICATIONS.filter(p => filter === "all" || p.role === filter), years = [...new Set(list.map(p => p.year))];
-  $("pubList").innerHTML = years.map(y => `<div class="year"><h2>${esc(y)}</h2><ol>${list.filter(p => p.year === y).map(p => `<li>${p.doi ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : `<b>${esc(p.title)}</b>`}${p.authors ? `<p>${esc(p.authors)}</p>` : ""}<p>${p.role === "submitted" ? `<em>${both("Submitted", "투고")}</em>` : `${esc(p.journal)}, ${esc(p.ref)}`}${p.cover ? `. <em>${both("Front cover", "표지 논문")}</em>` : ""}</p></li>`).join("")}</ol></div>`).join("");
+  $("pubList").innerHTML = years.map(y => `<div class="year"><h2>${esc(y)}</h2><ol>${list.filter(p => p.year === y).map(p => `<li>${p.doi ? `<a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : `<b>${esc(p.title)}</b>`}${p.authors ? `<p>${esc(p.authors).replace(/(Jaehoon Kim|Jae Hoon Kim)[*†]?/, "<strong>$&</strong>")}</p>` : ""}<p>${p.role === "submitted" ? `<em>${both("Submitted", "투고")}</em>` : `${esc(p.journal)}, ${esc(p.ref)}`}${p.cover ? `. <em>${both("Front cover", "표지 논문")}</em>` : ""}</p></li>`).join("")}</ol></div>`).join("");
   document.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filter));
 };
 
